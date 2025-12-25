@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Christmas Tree</title>
     <style>
         /* 修改背景为浅色渐变，匹配 config.html */
@@ -234,7 +234,7 @@
             right: 18%;
             width: 40px;
             height: 32px;
-            background: linear-gradient(135deg, #c41e3a, #8c1d2f);
+            background: linear-gradient(135deg, #c41e3a 0%, #8c1d2f 100%);
             border-radius: 4px;
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
             animation: presentBounce 1.8s ease-in-out infinite;
@@ -791,7 +791,82 @@
             margin-right: 8px;
         }
 
+        /* ========== 移动端适配 ========== */
         @media (max-width: 768px) {
+            /* 移动端标题调整 */
+            h1 {
+                font-size: 12vw !important;
+                letter-spacing: 4px;
+                padding: 0 20px;
+                text-align: center;
+                line-height: 1.3;
+            }
+            
+            /* 控制按钮组调整 */
+            .controls-wrapper {
+                top: 60px !important;
+                right: 10px !important;
+            }
+            
+            .control-btn {
+                padding: 8px 12px !important;
+                font-size: 9px !important;
+                min-width: 100px !important;
+                letter-spacing: 1px;
+            }
+            
+            /* 右下角模式按钮调整 */
+            #mode-bar {
+                bottom: 15px !important;
+                right: 10px !important;
+                gap: 8px !important;
+            }
+            
+            .mode-btn {
+                width: 45px !important;
+                height: 45px !important;
+                font-size: 18px !important;
+            }
+            
+            /* 摄像头预览框调整 */
+            #webcam-wrapper {
+                width: 90px !important;
+                height: 67px !important;
+                bottom: 70px !important;
+                left: 10px !important;
+            }
+            
+            /* 使用说明按钮调整 */
+            #help-btn {
+                width: 40px !important;
+                height: 40px !important;
+                font-size: 18px !important;
+                top: 15px !important;
+                right: 15px !important;
+            }
+            
+            /* 隐私声明调整 */
+            #privacy-notice {
+                font-size: 6px !important;
+                padding: 5px 10px !important;
+            }
+            
+            /* 提示框调整 */
+            .hint-text {
+                font-size: 8px !important;
+                max-width: 150px !important;
+            }
+            
+            /* 加载提示调整 */
+            #loading-toast {
+                bottom: 40px !important;
+                right: 10px !important;
+                left: 10px !important;
+                font-size: 10px !important;
+                padding: 10px 15px !important;
+            }
+            
+            /* Toast通知调整 */
             #toast-container {
                 top: 10px;
                 right: 10px;
@@ -803,25 +878,6 @@
                 max-width: 100%;
                 font-size: 12px;
                 padding: 12px 16px;
-            }
-
-            #loading-toast {
-                bottom: 50px;
-                right: 10px;
-                left: 10px;
-                font-size: 10px;
-                padding: 10px 15px;
-            }
-
-            #privacy-notice {
-                font-size: 6px;
-                padding: 6px 10px;
-            }
-
-            #help-btn {
-                width: 45px;
-                height: 45px;
-                font-size: 20px;
             }
 
             .help-tooltip {
@@ -841,23 +897,74 @@
                 font-size: 14px;
             }
 
-            #webcam-wrapper {
-                width: 100px;
-                height: 75px;
-                bottom: 80px;
-                left: 10px;
+            /* 防止手机浏览器工具栏干扰 */
+            @supports (padding: max(0px)) {
+                body {
+                    padding-left: env(safe-area-inset-left);
+                    padding-right: env(safe-area-inset-right);
+                    padding-bottom: env(safe-area-inset-bottom);
+                    padding-top: env(safe-area-inset-top);
+                }
+                
+                #mode-bar {
+                    padding-bottom: env(safe-area-inset-bottom);
+                }
             }
+        }
 
-            #mode-bar {
-                bottom: 20px;
-                right: 10px;
-                gap: 10px;
+        /* 超小屏幕适配 */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 14vw !important;
+                letter-spacing: 3px;
+                padding-top: 20px;
             }
-
+            
+            .control-btn {
+                padding: 6px 10px !important;
+                font-size: 8px !important;
+                min-width: 90px !important;
+            }
+            
             .mode-btn {
-                width: 48px;
-                height: 48px;
-                font-size: 20px;
+                width: 40px !important;
+                height: 40px !important;
+                font-size: 16px !important;
+            }
+            
+            #webcam-wrapper {
+                width: 80px !important;
+                height: 60px !important;
+            }
+            
+            #help-btn {
+                width: 35px !important;
+                height: 35px !important;
+                font-size: 16px !important;
+            }
+        }
+
+        /* 横屏模式适配 */
+        @media (max-height: 500px) and (orientation: landscape) {
+            h1 {
+                display: none !important;
+            }
+            
+            .controls-wrapper {
+                top: 10px !important;
+            }
+            
+            #mode-bar {
+                bottom: 10px !important;
+            }
+            
+            #help-btn {
+                top: 10px !important;
+                right: 10px !important;
+            }
+            
+            #webcam-wrapper {
+                bottom: 60px !important;
             }
         }
 
@@ -1256,9 +1363,41 @@
         }
 
         async function init() {
+            // 移动端检测和优化
+            const isMobile = /iPhone|iPad|iPod|Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const isPortrait = window.innerHeight > window.innerWidth;
+            
+            if (isMobile) {
+                // 移动端降低粒子数量以提高性能
+                CONFIG.particles.count = 800;
+                CONFIG.particles.dustCount = 1200;
+                
+                // 调整相机位置
+                if (isPortrait) {
+                    // 竖屏模式
+                    camera.position.z = 60;
+                } else {
+                    // 横屏模式
+                    camera.position.z = 40;
+                }
+                
+                // 移动端提示
+                if (IS_VIEW_ONLY && !IS_WECHAT) {
+                    showToast('🎄 欢迎！手势识别已就绪', 'success', 3000);
+                }
+            }
+
             const showModeTip = setupModeBarTip();
 
             initThree();
+            
+            // 移动端性能优化
+            if (isMobile) {
+                // 降低渲染质量
+                renderer.setPixelRatio(1); // 降低像素比
+                scene.fog.density = 0.02; // 简化雾效
+            }
+            
             setupEnvironment();
             setupLights();
             createTextures();
@@ -1266,6 +1405,16 @@
             createDust();
             loadPredefinedImages();
             setupPostProcessing();
+            
+            // 移动端后处理优化
+            if (isMobile && composer && composer.passes.length > 1) {
+                const bloomPass = composer.passes[1];
+                if (bloomPass) {
+                    bloomPass.strength = 0.3; // 降低泛光强度
+                    bloomPass.radius = 0.2;   // 减小泛光半径
+                }
+            }
+            
             setupEvents();
             setupTouchAndClick(); 
 
@@ -1292,6 +1441,13 @@
                 }
             }, 800);
 
+            // 移动端延迟加载部分资源
+            if (isMobile) {
+                setTimeout(() => {
+                    // 可以在这里加载其他非关键资源
+                }, 1000);
+            }
+
             animate();
         }
 
@@ -1299,25 +1455,42 @@
         function setupTouchAndClick() {
             const container = document.getElementById('canvas-container');
             
+            // 移动端触摸灵敏度调整
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const rotationSensitivity = isMobile ? 0.008 : 0.005;
+            
             container.addEventListener('pointerdown', (e) => {
                 STATE.touch.active = true;
                 STATE.touch.startX = e.clientX;
                 STATE.touch.startY = e.clientY;
                 STATE.touch.lastX = e.clientX;
                 STATE.touch.lastY = e.clientY;
+                
+                // 移动端防止页面滚动
+                if (isMobile) {
+                    e.preventDefault();
+                }
             });
-
+            
             window.addEventListener('pointermove', (e) => {
                 if (!STATE.touch.active) return;
+                
+                // 移动端防止页面滚动
+                if (isMobile) {
+                    e.preventDefault();
+                }
+                
                 const deltaX = e.clientX - STATE.touch.lastX;
                 const deltaY = e.clientY - STATE.touch.lastY;
-                STATE.rotation.y += deltaX * 0.005;
-                STATE.rotation.x += deltaY * 0.002;
+                
+                STATE.rotation.y += deltaX * rotationSensitivity;
+                STATE.rotation.x += deltaY * (rotationSensitivity * 0.5);
                 STATE.rotation.x = Math.max(-0.5, Math.min(0.5, STATE.rotation.x));
+                
                 STATE.touch.lastX = e.clientX;
                 STATE.touch.lastY = e.clientY;
             });
-
+            
             window.addEventListener('pointerup', (e) => {
                 STATE.touch.active = false;
             });
@@ -1539,14 +1712,32 @@
             const photos = particleSystem.filter(p => p.type === 'PHOTO');
             const count = photos.length;
             if (count === 0) return;
+            
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const isPortrait = window.innerHeight > window.innerWidth;
+            
             const h = CONFIG.particles.treeHeight * 0.9;
-            const bottomY = -h/2; const stepY = h / count; const loops = 3;
+            const bottomY = -h/2; 
+            const stepY = h / count; 
+            
+            // 移动端竖屏模式减少螺旋圈数
+            const loops = isMobile && isPortrait ? 2 : 3;
+            
             photos.forEach((p, i) => {
                 const y = bottomY + stepY * i + stepY/2;
                 const normalizedH = (y + h/2) / CONFIG.particles.treeHeight; 
-                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH)) + 3.0; 
+                
+                // 移动端扩大照片间距
+                const radiusMultiplier = isMobile ? 1.3 : 1.0;
+                const r = Math.max(1.0, CONFIG.particles.treeRadius * (1.0 - normalizedH)) + (3.0 * radiusMultiplier); 
+                
                 const angle = normalizedH * Math.PI * 2 * loops + (Math.PI/4); 
                 p.posTree.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
+                
+                // 移动端照片稍小一点
+                if (isMobile) {
+                    p.baseScale = 0.8;
+                }
             });
         }
 
@@ -1560,7 +1751,11 @@
             const redMat = new THREE.MeshPhysicalMaterial({ color: CONFIG.colors.accentRed, metalness: 0.3, roughness: 0.2, clearcoat: 1.0, emissive: 0x330000 });
             const candyMat = new THREE.MeshStandardMaterial({ map: caneTexture, roughness: 0.4 });
 
-            for (let i = 0; i < CONFIG.particles.count; i++) {
+            // 移动端优化：根据设备性能调整粒子数量
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const particleCount = isMobile ? CONFIG.particles.count : 1500;
+            
+            for (let i = 0; i < particleCount; i++) {
                 const rand = Math.random();
                 let mesh, type;
                 if (rand < 0.40) { mesh = new THREE.Mesh(boxGeo, greenMat); type = 'BOX'; }
@@ -1593,9 +1788,12 @@
         }
 
         function createDust() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const dustCount = isMobile ? CONFIG.particles.dustCount : 2000;
+            
             const geo = new THREE.TetrahedronGeometry(0.08, 0);
             const mat = new THREE.MeshBasicMaterial({ color: 0xffeebb, transparent: true, opacity: 0.8 });
-            for(let i=0; i<CONFIG.particles.dustCount; i++) {
+            for(let i=0; i<dustCount; i++) {
                  const mesh = new THREE.Mesh(geo, mat);
                  mesh.scale.setScalar(0.5 + Math.random());
                  mainGroup.add(mesh);
@@ -1604,6 +1802,8 @@
         }
 
         function addPhotoToScene(texture) {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
             const frameGeo = new THREE.BoxGeometry(1.4, 1.4, 0.05);
             const frameMat = new THREE.MeshStandardMaterial({ color: CONFIG.colors.champagneGold, metalness: 1.0, roughness: 0.1 });
             const frame = new THREE.Mesh(frameGeo, frameMat);
@@ -1619,7 +1819,11 @@
             const group = new THREE.Group();
             group.add(frame); group.add(photo);
             frame.scale.set(width/1.2, height/1.2, 1);
-            const s = 1.1; group.scale.set(s,s,s);
+            
+            // 移动端照片稍微小一点
+            const scale = isMobile ? 0.9 : 1.1;
+            group.scale.set(scale, scale, scale);
+            
             photoMeshGroup.add(group);
             particleSystem.push(new Particle(group, 'PHOTO', false));
             updatePhotoLayout();
@@ -1940,5 +2144,4 @@
         init();
     </script>
 </body>
-
 </html>
